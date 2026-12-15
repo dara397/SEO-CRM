@@ -1,4 +1,9 @@
-export type ActiveTab = 'preview' | 'what-is-seo' | 'services' | 'pricing' | 'seo-tools' | 'local-seo' | 'link-building' | 'lead-generation' | 'contact' | 'faq' | 'privacy' | 'terms' | 'thank-you';
+import type { CitySlug } from './data/cities';
+
+/** City pages use the tab id `city-<slug>`, e.g. `city-dana-point`. */
+export type CityTab = `city-${CitySlug}`;
+
+export type ActiveTab = CityTab | 'preview' | 'what-is-seo' | 'services' | 'pricing' | 'seo-tools' | 'local-seo' | 'link-building' | 'lead-generation' | 'contact' | 'faq' | 'privacy' | 'terms' | 'thank-you';
 
 /**
  * A contextual in-body link from one page to another.

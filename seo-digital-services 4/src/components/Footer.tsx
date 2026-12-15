@@ -1,7 +1,8 @@
 import React from 'react';
 import { ShieldCheck, MessageSquare, ArrowUpRight, Phone } from 'lucide-react';
 import { ActiveTab } from '../types';
-import { TAB_PATHS } from '../routes';
+import { TAB_PATHS, cityTab } from '../routes';
+import { CITY_LIST } from '../data/cities';
 import { BUSINESS } from '../data/business';
 
 interface FooterProps {
@@ -185,6 +186,22 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenReachOut }) 
           </div>
 
         </div>
+
+        {/* Areas we serve: crawlable links to every city page */}
+        <nav aria-labelledby="footer-areas-heading" className="pb-8 border-b border-stone-800">
+          <h2 id="footer-areas-heading" className="text-xs font-black uppercase tracking-wider text-[#b9dcf2] mb-3">
+            Areas we serve
+          </h2>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+            {CITY_LIST.map((c) => (
+              <li key={c.slug}>
+                <a {...navLinkProps(cityTab(c.slug))} className="hover:text-white transition-colors">
+                  {c.city} SEO
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Copyright */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-stone-500">

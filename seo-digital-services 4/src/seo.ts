@@ -1,5 +1,9 @@
 import { ActiveTab } from './types';
 import { TAB_PATHS, SITE_ORIGIN } from './routes';
+import { CITY_LIST } from './data/cities';
+
+const CITY_TITLES = Object.fromEntries(CITY_LIST.map((c) => [`city-${c.slug}`, c.title]));
+const CITY_DESCRIPTIONS = Object.fromEntries(CITY_LIST.map((c) => [`city-${c.slug}`, c.description]));
 
 /**
  * Single source of truth for per-page SEO metadata.
@@ -34,7 +38,9 @@ export const PAGE_TITLES: Record<ActiveTab, string> = {
   'privacy': 'Privacy Policy | PGBlueprint',
   'terms': 'Terms of Service | PGBlueprint',
   'thank-you': 'Thank You | PGBlueprint',
-};
+  // City pages: "seo company {city}", "{city} seo services", "web design {city}"
+  ...(CITY_TITLES as Record<`city-${string}`, string>),
+} as Record<ActiveTab, string>;
 
 export const PAGE_DESCRIPTIONS: Record<ActiveTab, string> = {
   'preview': 'PGBlueprint is an SEO company and web design agency in Orange County, CA. Local SEO, Google Business Profile and websites that bring calls. (949) 878-1316.',
@@ -50,7 +56,8 @@ export const PAGE_DESCRIPTIONS: Record<ActiveTab, string> = {
   'privacy': 'How PGBlueprint collects, uses and protects information submitted through pgblueprint.com, including contact forms, analytics and cookies.',
   'terms': 'Terms of service for pgblueprint.com and PGBlueprint SEO and web design services: packages, setup fees, minimum term, payment and use of the site.',
   'thank-you': 'Thanks for reaching out to PGBlueprint. We will be in touch shortly. Call (949) 878-1316 any time if it is urgent.',
-};
+  ...(CITY_DESCRIPTIONS as Record<`city-${string}`, string>),
+} as Record<ActiveTab, string>;
 
 /** Routes that are rendered but kept out of search and the sitemap. */
 export const NOINDEX_TABS: ActiveTab[] = ['thank-you'];

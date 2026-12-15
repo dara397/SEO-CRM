@@ -3,6 +3,8 @@ import { MapPin, Search, Bot, Star, ArrowRight } from 'lucide-react';
 import { ActiveTab } from '../types';
 import { navLinkProps } from '../navLink';
 import { SERVICE_AREAS } from '../data/business';
+import { CITY_LIST } from '../data/cities';
+import { cityTab } from '../routes';
 import { WebDesignSection } from './WebDesignSection';
 import { HomeVideo } from './HomeVideo';
 
@@ -84,11 +86,23 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({ setActiveTab, onOpen
         Based in Laguna Niguel and working across South and Central Orange County.
       </p>
       <ul className="mt-4 flex flex-wrap gap-2">
-        {SERVICE_AREAS.map((city) => (
-          <li key={city} className="text-xs font-bold text-[#3a6b87] bg-[#eef7fc] border border-[#d8ecf7] rounded-full px-3 py-1.5">
-            {city}
-          </li>
-        ))}
+        {SERVICE_AREAS.map((city) => {
+          const page = CITY_LIST.find((c) => c.city === city);
+          return page ? (
+            <li key={city}>
+              <a
+                {...navLinkProps(cityTab(page.slug), setActiveTab)}
+                className="inline-block text-xs font-bold text-[#0b1d3a] bg-[#eef7fc] border border-[#d8ecf7] hover:border-[#6aaed9] rounded-full px-3 py-1.5 hover:underline"
+              >
+                {city} SEO
+              </a>
+            </li>
+          ) : (
+            <li key={city} className="text-xs font-bold text-[#3a6b87] bg-[#eef7fc] border border-[#d8ecf7] rounded-full px-3 py-1.5">
+              {city}
+            </li>
+          );
+        })}
       </ul>
       <p className="text-sm text-stone-600 mt-5">
         Questions about cost, timelines or how it works?{' '}

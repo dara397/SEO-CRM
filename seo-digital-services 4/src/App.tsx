@@ -13,13 +13,15 @@ import { HomeSections } from './components/HomeSections';
 import { FaqPage } from './components/FaqPage';
 import { LegalPage } from './components/LegalPage';
 import { ThankYouPage } from './components/ThankYouPage';
+import { CityPage } from './components/CityPage';
+import { CITY_PAGES, CitySlug } from './data/cities';
 import { CookieBanner } from './components/CookieBanner';
 import { BUSINESS } from './data/business';
 import { trackEvent } from './analytics';
 import { Phone, MessageSquare } from 'lucide-react';
 import { LANDING_PAGES } from './data/landingPages';
 import { ActiveTab } from './types';
-import { TAB_PATHS, PATH_TABS, SITE_ORIGIN } from './routes';
+import { TAB_PATHS, PATH_TABS, SITE_ORIGIN, isCityTab } from './routes';
 import { PAGE_TITLES, PAGE_DESCRIPTIONS, NOINDEX_TABS } from './seo';
 
 /**
@@ -198,6 +200,14 @@ export default function App({ initialPath }: AppProps = {}) {
         {activeTab === 'privacy' && <LegalPage kind="privacy" />}
         {activeTab === 'terms' && <LegalPage kind="terms" />}
         {activeTab === 'thank-you' && <ThankYouPage setActiveTab={setActiveTab} />}
+        {isCityTab(activeTab) && (
+          <CityPage
+            key={activeTab}
+            data={CITY_PAGES[activeTab.slice('city-'.length) as CitySlug]}
+            onOpenReachOut={handleOpenReachOut}
+            setActiveTab={setActiveTab}
+          />
+        )}
       </main>
 
       {/* Sticky call + reach out bar on phones (hidden from 768px up) */}

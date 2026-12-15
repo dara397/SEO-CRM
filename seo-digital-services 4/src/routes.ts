@@ -1,4 +1,15 @@
-import { ActiveTab } from './types';
+import { ActiveTab, CityTab } from './types';
+import { CITY_SLUGS, cityPath } from './data/cities';
+
+/** City tab id -> URL, e.g. city-dana-point -> /dana-point-seo */
+export const CITY_TAB_PATHS = Object.fromEntries(
+  CITY_SLUGS.map((slug) => [`city-${slug}`, cityPath(slug)]),
+) as Record<CityTab, string>;
+
+export const isCityTab = (tab: string): tab is CityTab =>
+  tab.startsWith('city-') && tab in CITY_TAB_PATHS;
+
+export const cityTab = (slug: (typeof CITY_SLUGS)[number]): CityTab => `city-${slug}`;
 
 /**
  * Single source of truth for the tab <-> URL mapping.
@@ -22,6 +33,7 @@ export const TAB_PATHS: Record<ActiveTab, string> = {
   'privacy': '/privacy-policy',
   'terms': '/terms',
   'thank-you': '/thank-you',
+  ...CITY_TAB_PATHS,
 };
 
 export const PATH_TABS: Record<string, ActiveTab> = {
@@ -38,6 +50,9 @@ export const PATH_TABS: Record<string, ActiveTab> = {
   '/privacy-policy': 'privacy',
   '/terms': 'terms',
   '/thank-you': 'thank-you',
+  ...Object.fromEntries(
+    Object.entries(CITY_TAB_PATHS).map(([tab, path]) => [path, tab as ActiveTab]),
+  ),
 };
 
 export const SITE_ORIGIN = 'https://www.pgblueprint.com';
