@@ -9,10 +9,18 @@ import { BookingModal } from './components/BookingModal';
 import { Footer } from './components/Footer';
 import { LandingPage } from './components/LandingPage';
 import { ContactPage } from './components/ContactPage';
+import { HomeSections } from './components/HomeSections';
+import { FaqPage } from './components/FaqPage';
+import { LegalPage } from './components/LegalPage';
+import { ThankYouPage } from './components/ThankYouPage';
+import { CookieBanner } from './components/CookieBanner';
+import { BUSINESS } from './data/business';
+import { trackEvent } from './analytics';
+import { Phone, MessageSquare } from 'lucide-react';
 import { LANDING_PAGES } from './data/landingPages';
 import { ActiveTab } from './types';
 import { TAB_PATHS, PATH_TABS, SITE_ORIGIN } from './routes';
-import { PAGE_TITLES, PAGE_DESCRIPTIONS } from './seo';
+import { PAGE_TITLES, PAGE_DESCRIPTIONS, NOINDEX_TABS } from './seo';
 
 /**
  * Resolve the active tab from a pathname.
@@ -82,6 +90,10 @@ export default function App({ initialPath }: AppProps = {}) {
     setMeta('property', 'og:title', PAGE_TITLES[activeTab]);
     setMeta('property', 'og:description', PAGE_DESCRIPTIONS[activeTab]);
     setMeta('property', 'og:url', url);
+
+    const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (NOINDEX_TABS.includes(activeTab)) setMeta('name', 'robots', 'noindex, follow');
+    else if (robots) robots.remove();
   }, [activeTab]);
 
   const handleOpenReachOut = (subject: string = 'General Inquiry') => {
@@ -90,7 +102,7 @@ export default function App({ initialPath }: AppProps = {}) {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5fbfe] text-stone-900 flex flex-col font-sans selection:bg-[#4f97c6] selection:text-white">
+    <div className="min-h-screen bg-[#f5fbfe] text-stone-900 flex flex-col font-sans selection:bg-[#4f97c6] selection:text-white pb-[72px] md:pb-0">
       
       {/* Top Sticky Header */}
       <Header
@@ -103,13 +115,16 @@ export default function App({ initialPath }: AppProps = {}) {
       {/* Main Content Area */}
       <main className="flex-1">
         {activeTab === 'preview' && (
-          <Hero
-            onGoToPackages={() => setActiveTab('pricing')}
-            onGoToWhatIsSeo={() => setActiveTab('what-is-seo')}
-            onGoToServices={() => setActiveTab('services')}
-            onOpenReachOut={() => handleOpenReachOut('Hero Direct Inquiry')}
-            domainName={domainName}
-          />
+          <>
+            <Hero
+              onGoToPackages={() => setActiveTab('pricing')}
+              onGoToWhatIsSeo={() => setActiveTab('what-is-seo')}
+              onGoToServices={() => setActiveTab('services')}
+              onOpenReachOut={() => handleOpenReachOut('Hero Direct Inquiry')}
+              domainName={domainName}
+            />
+            <HomeSections setActiveTab={setActiveTab} onOpenReachOut={handleOpenReachOut} />
+          </>
         )}
 
         {activeTab === 'what-is-seo' && (
@@ -131,6 +146,7 @@ export default function App({ initialPath }: AppProps = {}) {
           <PricingSection
             onOpenReachOut={handleOpenReachOut}
             onGoToWhatIsSeo={() => setActiveTab('what-is-seo')}
+            setActiveTab={setActiveTab}
           />
         )}
 
@@ -174,14 +190,48 @@ export default function App({ initialPath }: AppProps = {}) {
             onOpenReachOut={handleOpenReachOut}
           />
         )}
+
+        {activeTab === 'faq' && (
+          <FaqPage setActiveTab={setActiveTab} onOpenReachOut={handleOpenReachOut} />
+        )}
+
+        {activeTab === 'privacy' && <LegalPage kind="privacy" />}
+        {activeTab === 'terms' && <LegalPage kind="terms" />}
+        {activeTab === 'thank-you' && <ThankYouPage setActiveTab={setActiveTab} />}
       </main>
+
+      {/* Sticky call + reach out bar on phones (hidden from 768px up) */}
+      <div className="mobile-cta-bar" aria-label="Contact PGBlueprint">
+        <a
+          href={BUSINESS.telephoneHref}
+          className="cta-navy font-black text-sm rounded-xl flex items-center justify-center gap-2 py-3"
+        >
+          <Phone className="w-4 h-4" aria-hidden="true" />
+          Call {BUSINESS.telephoneDisplay}
+        </a>
+        <button
+          type="button"
+          onClick={() => handleOpenReachOut('Mobile Call Bar')}
+          className="cta-navy font-extrabold text-sm rounded-xl flex items-center justify-center gap-2 py-3"
+        >
+          <MessageSquare className="w-4 h-4" aria-hidden="true" />
+          Reach Out
+        </button>
+      </div>
 
       {/* Reach Out / Contact Form Modal */}
       <BookingModal
         isOpen={isReachOutOpen}
         onClose={() => setIsReachOutOpen(false)}
         initialSubject={reachOutSubject}
+        onSuccess={() => {
+          trackEvent('generate_lead', { form: 'reach_out', subject: reachOutSubject });
+          setIsReachOutOpen(false);
+          setActiveTab('thank-you');
+        }}
       />
+
+      <CookieBanner setActiveTab={setActiveTab} />
 
       {/* Footer */}
       <Footer

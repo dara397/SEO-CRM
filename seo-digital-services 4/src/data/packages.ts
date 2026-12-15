@@ -1,21 +1,37 @@
-import { PackagePlan, AddOn } from '../types';
+import { PackagePlan } from '../types';
 
+/**
+ * Package contents.
+ *
+ * Starter lists only work PGBlueprint has already delivered for a live client
+ * (a local service business in Orange County): the page count, the daily check,
+ * the tracking and the launch checklist below are all in production there.
+ * Keep it that way: if something on this list stops being true, take it off.
+ *
+ * Growth = everything in Starter plus the content and authority work.
+ */
 export const PACKAGE_PLANS: PackagePlan[] = [
   {
     id: 'starter',
     name: 'Starter',
     price: 997,
-    setupFee: 2000,
-    pages: '1\u201310',
-    websiteAudit: 'Full',
-    ongoingOptimization: true,
-    keywordResearch: 'Standard',
-    blogArticles: 2,
-    backlinks: 2,
-    localCitations: 100,
-    businessProfile: true,
-    reviewFunnel: true,
-    monthlyReporting: 'Dashboard + monthly strategy call',
+    setupFee: 1000,
+    tagline: 'Local SEO for one location: built, tracked and checked every day.',
+    pages: 'Up to 22',
+    auditFrequency: 'Daily',
+    includes: [
+      'Website built or rebuilt to our 20-point launch standard',
+      'Homepage, city pages and service pages, each with its own title, description and FAQ',
+      'Daily site and ranking check, with a fix list every morning',
+      'Google Business Profile management and review replies',
+      'Google Maps rank scans across your service area',
+      'AI search visibility checks (ChatGPT, Gemini, AI Overviews) plus an llms.txt file',
+      'Schema markup, XML sitemap and robots.txt',
+      'Google Search Console, Bing Webmaster Tools and IndexNow set up',
+      'GA4 analytics with call-button and form-lead tracking',
+      'Fast mobile pages: compressed images and a sticky call button',
+    ],
+    reporting: 'Live results dashboard + monthly strategy call',
   },
   {
     id: 'growth',
@@ -24,16 +40,19 @@ export const PACKAGE_PLANS: PackagePlan[] = [
     setupFee: 1500,
     popular: true,
     badge: 'MOST POPULAR',
-    pages: '10\u201325',
-    websiteAudit: 'Full',
-    ongoingOptimization: true,
-    keywordResearch: 'Expanded',
-    blogArticles: 4,
-    backlinks: 5,
-    localCitations: 150,
-    businessProfile: true,
-    reviewFunnel: true,
-    monthlyReporting: 'Dashboard + video + strategy call',
+    tagline: 'For competitive markets and businesses covering more cities.',
+    pages: 'Up to 40',
+    auditFrequency: 'Daily',
+    includesLead: 'Everything in Starter, plus:',
+    includes: [
+      'More city and service pages as you expand',
+      '4 SEO blog articles a month',
+      '5 high-authority backlinks a month',
+      '150 local citation submissions',
+      'Google review generation funnel',
+      'Expanded keyword research and competitor tracking',
+    ],
+    reporting: 'Live dashboard + video report + strategy call',
   },
   {
     id: 'custom',
@@ -41,40 +60,16 @@ export const PACKAGE_PLANS: PackagePlan[] = [
     price: 'Contact us',
     setupFee: 'Custom',
     isCustomPrice: true,
-    badge: 'COMPETITIVE PRICING',
-    pages: 'Custom amount',
-    websiteAudit: 'Custom amount',
-    ongoingOptimization: true,
-    keywordResearch: 'Custom amount',
-    blogArticles: 'Custom amount',
-    backlinks: 'Custom amount',
-    localCitations: 'Custom amount',
-    businessProfile: true,
-    reviewFunnel: true,
-    monthlyReporting: 'Custom reporting',
-  },
-];
-
-export const ADD_ONS: AddOn[] = [
-  {
-    id: 'extra-backlinks',
-    name: 'Extra backlinks',
-    price: 120,
-    unit: 'per link',
-    description: 'High authority niche contextual backlinks for faster domain rank growth.',
-  },
-  {
-    id: 'extra-articles',
-    name: 'Extra blog articles',
-    price: 150,
-    unit: 'per article',
-    description: 'SEO-optimized, search-intent matched longform content written for conversion.',
-  },
-  {
-    id: 'extra-pages',
-    name: 'Extra site pages',
-    price: 100,
-    unit: 'per page',
-    description: 'Landing pages or sub-services optimized with schema markup and speed compliance.',
+    badge: 'MULTI-LOCATION',
+    tagline: 'Multiple locations, ecommerce or a national footprint.',
+    pages: 'Custom',
+    auditFrequency: 'Daily',
+    includesLead: 'Everything in Growth, scoped to you:',
+    includes: [
+      'Page count, content and links sized to your market',
+      'Multi-location Google Business Profile management',
+      'Custom reporting for your team',
+    ],
+    reporting: 'Custom reporting',
   },
 ];

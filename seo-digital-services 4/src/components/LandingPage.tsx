@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCircle2, ArrowRight, MessageSquare, ChevronRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight, MessageSquare, ChevronRight, Phone } from 'lucide-react';
+import { BUSINESS } from '../data/business';
 import { ActiveTab, LandingPageData } from '../types';
 import { navLinkProps } from '../navLink';
 import { TAB_PATHS, SITE_ORIGIN } from '../routes';
@@ -77,18 +78,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <h1 className="text-4xl sm:text-5xl font-black text-stone-900 leading-tight mb-5">{data.h1}</h1>
         <p className="text-stone-600 text-lg leading-relaxed max-w-2xl mx-auto">{data.intro}</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <button
-            onClick={() => onOpenReachOut(data.ctaSubject)}
-            className="bg-[#6aaed9] hover:bg-[#4f97c6] text-white font-bold px-6 py-3 rounded-xl transition-colors flex items-center gap-2"
+          <a
+            href={BUSINESS.telephoneHref}
+            className="cta-navy font-black px-6 py-3 rounded-xl flex items-center gap-2"
           >
-            <MessageSquare className="w-4 h-4" />
+            <Phone className="w-4 h-4" aria-hidden="true" />
+            Call {BUSINESS.telephoneDisplay}
+          </a>
+          <button
+            type="button"
+            onClick={() => onOpenReachOut(data.ctaSubject)}
+            className="cta-navy font-bold px-6 py-3 rounded-xl flex items-center gap-2"
+          >
+            <MessageSquare className="w-4 h-4" aria-hidden="true" />
             {data.ctaLabel}
           </button>
           <button
+            type="button"
             onClick={onGoToPackages}
-            className="bg-stone-900 hover:bg-stone-700 text-white font-bold px-6 py-3 rounded-xl transition-colors flex items-center gap-2"
+            className="bg-[#e6f3fa] hover:bg-[#d8ecf7] border border-[#cbe3f1] text-[#3a6b87] font-bold px-6 py-3 rounded-xl transition-colors flex items-center gap-2"
           >
-            View Monthly Packages
+            See SEO Pricing
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -178,14 +188,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="text-2xl sm:text-3xl font-black text-white mb-3">{data.bottomCtaHeading}</h2>
           <p className="text-stone-400 text-sm mb-6">
-            Transparent monthly pricing from $997/mo. 6-month minimum. Free initial audit.
+            Monthly pricing from $997/mo, setup from $1,000, 6-month minimum. Free initial audit.
+            Based in Orange County, California.
           </p>
-          <button
-            onClick={() => onOpenReachOut(data.ctaSubject)}
-            className="bg-[#6aaed9] hover:bg-[#4f97c6] text-white font-bold px-7 py-3 rounded-xl transition-colors"
-          >
-            Request Free Audit
-          </button>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a
+              href={BUSINESS.telephoneHref}
+              className="cta-navy font-black px-7 py-3 rounded-xl flex items-center gap-2 ring-1 ring-white/25"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              Call {BUSINESS.telephoneDisplay}
+            </a>
+            <button
+              type="button"
+              onClick={() => onOpenReachOut(data.ctaSubject)}
+              className="cta-navy font-bold px-7 py-3 rounded-xl ring-1 ring-white/25"
+            >
+              Request Free Audit
+            </button>
+          </div>
         </div>
       </section>
     </div>

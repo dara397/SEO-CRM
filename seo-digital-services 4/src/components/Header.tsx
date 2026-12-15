@@ -1,8 +1,8 @@
-import React from 'react';
-import { ShieldCheck, Sparkles, Globe, BarChart3, HelpCircle, MessageSquare, Layers, Phone } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Phone, MessageSquare, Menu, X } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { ActiveTab } from '../types';
-import { TAB_PATHS } from '../routes';
+import { navLinkProps } from '../navLink';
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -11,201 +11,191 @@ interface HeaderProps {
   domainName: string;
 }
 
-export const Header: React.FC<HeaderProps> = ({
-  activeTab,
-  setActiveTab,
-  onOpenReachOut,
-  domainName,
-}) => {
-  // Nav items render as real <a href> elements so that crawlers can follow the
-  // internal link graph and users can middle-click / open in a new tab. Plain
-  // left-clicks are intercepted for an instant client-side transition.
-  const navLinkProps = (tab: ActiveTab) => ({
-    href: TAB_PATHS[tab],
-    onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      setActiveTab(tab);
-    },
-  });
+/** Top tabs, in the order Ryan asked for. */
+export const NAV_ITEMS: { tab: ActiveTab; label: string }[] = [
+  { tab: 'preview', label: 'Home' },
+  { tab: 'what-is-seo', label: 'What is SEO' },
+  { tab: 'services', label: 'Services' },
+  { tab: 'pricing', label: 'Service Packages' },
+  { tab: 'seo-tools', label: 'Tools & Tips' },
+  { tab: 'contact', label: 'Contact' },
+];
+
+export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenReachOut }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  const closeMenu = (returnFocus = true) => {
+    setMenuOpen(false);
+    if (returnFocus) burgerRef.current?.focus();
+  };
+
+  // Drawer behaviour: Escape closes, Tab stays inside, page does not scroll
+  // behind it, and it closes itself if the window grows to desktop width.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const drawer = drawerRef.current;
+    const first = drawer?.querySelector<HTMLElement>('a, button');
+    first?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (e.key !== 'Tab' || !drawer) return;
+      const items = Array.from((drawer as HTMLElement).querySelectorAll('a, button')) as HTMLElement[];
+      if (!items.length) return;
+      const firstEl = items[0];
+      const lastEl = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === firstEl) {
+        e.preventDefault();
+        lastEl.focus();
+      } else if (!e.shiftKey && document.activeElement === lastEl) {
+        e.preventDefault();
+        firstEl.focus();
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) closeMenu(false);
+    };
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menuOpen]);
+
+  const pill = (tab: ActiveTab, label: string, inDrawer = false) => {
+    const link = navLinkProps(tab, setActiveTab);
+    return (
+      <a
+        key={tab}
+        href={link.href}
+        onClick={(e) => {
+          link.onClick(e);
+          if (inDrawer) setMenuOpen(false);
+        }}
+        className="glass-pill"
+        aria-current={activeTab === tab ? 'page' : undefined}
+      >
+        {label}
+      </a>
+    );
+  };
+
+  const home = navLinkProps('preview', setActiveTab);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#dceaf3]">
-      
-      {/* Main Navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          
-          {/* Logo / Brand */}
-          <a 
-            {...navLinkProps('preview')}
-            className="flex items-center gap-3 text-left focus:outline-none group"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#6aaed9] text-white flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:bg-[#4f97c6] transition-colors">
-              P
+    <>
+      <header className="sticky top-0 z-50 bg-gradient-to-b from-white/95 to-[#f0f8fd]/90 backdrop-blur-md border-b border-[#dceaf3]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-3 h-[72px] lg:h-20">
+            {/* Logo */}
+            <a {...home} className="flex items-center gap-3 text-left shrink-0 group" aria-label="PGBlueprint home">
+              <div className="w-10 h-10 rounded-xl bg-[#6aaed9] text-white flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:bg-[#4f97c6] transition-colors">
+                P
+              </div>
+              <div>
+                <span className="text-xl font-black text-stone-900 tracking-tight block leading-none">PGBlueprint</span>
+                <span className="text-[10px] sm:text-[11px] font-bold text-[#4f97c6] tracking-widest uppercase block mt-1">
+                  SEO &amp; Web Design &middot; Orange County
+                </span>
+              </div>
+            </a>
+
+            {/* Glass bubble tabs (desktop) */}
+            <nav aria-label="Main" className="glass-nav hidden lg:flex">
+              {NAV_ITEMS.map((n) => pill(n.tab, n.label))}
+            </nav>
+
+            {/* Contact actions, always the darkest thing in the header */}
+            <div className="flex items-center gap-2">
+              <a
+                href={BUSINESS.telephoneHref}
+                aria-label={`Call PGBlueprint at ${BUSINESS.telephoneDisplay}`}
+                className="cta-navy flex items-center gap-2 text-sm font-extrabold rounded-full h-11 px-3 sm:px-4 shrink-0"
+              >
+                <Phone className="w-4 h-4" />
+                <span className="hidden sm:inline xl:inline lg:hidden">{BUSINESS.telephoneDisplay}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => onOpenReachOut('General Inquiry')}
+                className="cta-navy hidden sm:flex items-center gap-2 text-sm font-extrabold rounded-full h-11 px-4"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>Reach Out</span>
+              </button>
+              <button
+                ref={burgerRef}
+                type="button"
+                className="burger lg:hidden"
+                aria-label="Open menu"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                onClick={() => setMenuOpen(true)}
+              >
+                <Menu className="w-5 h-5" />
+              </button>
             </div>
-            <div>
-              <span className="text-xl font-black text-stone-900 tracking-tight block leading-none">
-                PGBlueprint
-              </span>
-              <span className="text-[11px] font-bold text-[#6aaed9] tracking-widest uppercase block mt-1">
-                Organic Search Visibility
-              </span>
-            </div>
-          </a>
-
-          {/* Navigation Links with Light Brown Bar Background */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#e6f3fa] p-1.5 rounded-2xl border border-[#cbe3f1] shadow-2xs">
-            <a
-              {...navLinkProps('preview')}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                activeTab === 'preview'
-                  ? 'bg-white text-[#6aaed9] shadow-sm border border-[#bcd9ea]'
-                  : 'text-[#3a6b87] hover:text-stone-900'
-              }`}
-            >
-              <Globe className="w-3.5 h-3.5" />
-              Home
-            </a>
-
-            <a
-              {...navLinkProps('what-is-seo')}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                activeTab === 'what-is-seo'
-                  ? 'bg-white text-[#6aaed9] shadow-sm border border-[#bcd9ea]'
-                  : 'text-[#3a6b87] hover:text-stone-900'
-              }`}
-            >
-              <HelpCircle className="w-3.5 h-3.5 text-[#6aaed9]" />
-              What is SEO?
-            </a>
-
-            <a
-              {...navLinkProps('services')}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                activeTab === 'services'
-                  ? 'bg-white text-[#6aaed9] shadow-sm border border-[#bcd9ea]'
-                  : 'text-[#3a6b87] hover:text-stone-900'
-              }`}
-            >
-              <Layers className="w-3.5 h-3.5 text-[#6aaed9]" />
-              Services
-            </a>
-
-            <a
-              {...navLinkProps('pricing')}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                activeTab === 'pricing'
-                  ? 'bg-white text-[#6aaed9] shadow-sm border border-[#bcd9ea]'
-                  : 'text-[#3a6b87] hover:text-stone-900'
-              }`}
-            >
-              <BarChart3 className="w-3.5 h-3.5" />
-              Service Packages
-            </a>
-
-            <a
-              {...navLinkProps('seo-tools')}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                activeTab === 'seo-tools'
-                  ? 'bg-white text-[#6aaed9] shadow-sm border border-[#bcd9ea]'
-                  : 'text-[#3a6b87] hover:text-stone-900'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#6aaed9]" />
-              Tools & Tips
-            </a>
-
-            <a
-              {...navLinkProps('contact')}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                activeTab === 'contact'
-                  ? 'bg-white text-[#6aaed9] shadow-sm border border-[#bcd9ea]'
-                  : 'text-[#3a6b87] hover:text-stone-900'
-              }`}
-            >
-              <Phone className="w-3.5 h-3.5 text-[#6aaed9]" />
-              Contact
-            </a>
-          </nav>
-
-          {/* Action area — phone first. A visible, tappable number on every
-              page is the highest-converting element on a service-business site,
-              and the site previously had none anywhere. */}
-          <div className="flex items-center gap-3">
-            <a
-              href={BUSINESS.telephoneHref}
-              aria-label={`Call PGBlueprint on ${BUSINESS.telephoneDisplay}`}
-              className="flex items-center gap-2 text-sm font-extrabold text-stone-900 hover:text-[#4f97c6] transition-colors shrink-0"
-            >
-              <Phone className="w-5 h-5 sm:w-4 sm:h-4 text-[#6aaed9]" />
-              {/* Number is hidden on the narrowest screens for space, but the
-                  tap-to-call target stays — most contractor traffic is mobile. */}
-              <span className="hidden sm:inline">{BUSINESS.telephoneDisplay}</span>
-            </a>
-            <button
-              onClick={() => onOpenReachOut('General Inquiry')}
-              className="bg-[#6aaed9] hover:bg-[#4f97c6] text-white text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-2"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>Reach Out</span>
-            </button>
           </div>
+        </div>
+      </header>
 
+      {/* Side panel for phones and tablets */}
+      <div className="drawer-backdrop lg:hidden" data-open={menuOpen} onClick={() => closeMenu()} aria-hidden="true" />
+      <div
+        id="mobile-menu"
+        ref={drawerRef}
+        className="drawer lg:hidden"
+        data-open={menuOpen}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        aria-hidden={!menuOpen}
+      >
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-black uppercase tracking-widest text-[#3a6b87]">Menu</span>
+          <button type="button" className="burger" aria-label="Close menu" onClick={() => closeMenu()}>
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+        <nav aria-label="Mobile" className="flex flex-col gap-2.5">
+          {NAV_ITEMS.map((n) => pill(n.tab, n.label, true))}
+          {pill('faq', 'FAQ', true)}
+        </nav>
+        <div className="mt-auto flex flex-col gap-2.5 pt-4">
+          <a
+            href={BUSINESS.telephoneHref}
+            className="cta-navy flex items-center justify-center gap-2 rounded-full py-3.5 text-base font-black"
+          >
+            <Phone className="w-5 h-5" />
+            Call {BUSINESS.telephoneDisplay}
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              onOpenReachOut('Menu Inquiry');
+            }}
+            className="cta-navy flex items-center justify-center gap-2 rounded-full py-3 text-sm font-extrabold"
+          >
+            <MessageSquare className="w-4 h-4" />
+            Reach Out
+          </button>
+          <p className="text-center text-xs text-stone-600">
+            {BUSINESS.hours} &middot; Based in Orange County, California
+          </p>
         </div>
       </div>
-
-      {/* Mobile Tab Bar with Light Brown Background */}
-      <div className="md:hidden flex border-t border-[#cbe3f1] bg-[#e6f3fa] p-1.5 overflow-x-auto gap-1">
-        <a
-          {...navLinkProps('preview')}
-          className={`flex-1 min-w-[75px] py-2 text-center text-xs font-bold rounded-lg ${
-            activeTab === 'preview' ? 'bg-white text-[#6aaed9] shadow-xs' : 'text-[#3a6b87]'
-          }`}
-        >
-          Home
-        </a>
-        <a
-          {...navLinkProps('what-is-seo')}
-          className={`flex-1 min-w-[85px] py-2 text-center text-xs font-bold rounded-lg ${
-            activeTab === 'what-is-seo' ? 'bg-white text-[#6aaed9] shadow-xs' : 'text-[#3a6b87]'
-          }`}
-        >
-          What is SEO?
-        </a>
-        <a
-          {...navLinkProps('services')}
-          className={`flex-1 min-w-[75px] py-2 text-center text-xs font-bold rounded-lg ${
-            activeTab === 'services' ? 'bg-white text-[#6aaed9] shadow-xs' : 'text-[#3a6b87]'
-          }`}
-        >
-          Services
-        </a>
-        <a
-          {...navLinkProps('pricing')}
-          className={`flex-1 min-w-[75px] py-2 text-center text-xs font-bold rounded-lg ${
-            activeTab === 'pricing' ? 'bg-white text-[#6aaed9] shadow-xs' : 'text-[#3a6b87]'
-          }`}
-        >
-          Packages
-        </a>
-        <a
-          {...navLinkProps('seo-tools')}
-          className={`flex-1 min-w-[75px] py-2 text-center text-xs font-bold rounded-lg ${
-            activeTab === 'seo-tools' ? 'bg-white text-[#6aaed9] shadow-xs' : 'text-[#3a6b87]'
-          }`}
-        >
-          SEO Tools
-        </a>
-        <a
-          {...navLinkProps('contact')}
-          className={`flex-1 min-w-[75px] py-2 text-center text-xs font-bold rounded-lg ${
-            activeTab === 'contact' ? 'bg-white text-[#6aaed9] shadow-xs' : 'text-[#3a6b87]'
-          }`}
-        >
-          Contact
-        </a>
-      </div>
-    </header>
+    </>
   );
 };

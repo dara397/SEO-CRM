@@ -1,4 +1,4 @@
-export type ActiveTab = 'preview' | 'what-is-seo' | 'services' | 'pricing' | 'seo-tools' | 'local-seo' | 'link-building' | 'lead-generation' | 'contact';
+export type ActiveTab = 'preview' | 'what-is-seo' | 'services' | 'pricing' | 'seo-tools' | 'local-seo' | 'link-building' | 'lead-generation' | 'contact' | 'faq' | 'privacy' | 'terms' | 'thank-you';
 
 /**
  * A contextual in-body link from one page to another.
@@ -37,26 +37,17 @@ export interface PackagePlan {
   price: number | string;
   setupFee: number | string;
   popular?: boolean;
-  pages: string;
-  websiteAudit: string;
-  ongoingOptimization: boolean;
-  keywordResearch: string;
-  blogArticles: number | string;
-  backlinks: number | string;
-  localCitations: number | string;
-  businessProfile: boolean;
-  reviewFunnel: boolean;
-  monthlyReporting: string;
   badge?: string;
   isCustomPrice?: boolean;
-}
-
-export interface AddOn {
-  id: string;
-  name: string;
-  price: number;
-  unit: string;
-  description: string;
+  /** One line on who the plan is for. */
+  tagline: string;
+  /** Headline figures shown above the list. */
+  pages: string;
+  auditFrequency: string;
+  /** Optional lead-in above the list, e.g. "Everything in Starter, plus:" */
+  includesLead?: string;
+  includes: string[];
+  reporting: string;
 }
 
 export interface ContactInquiry {

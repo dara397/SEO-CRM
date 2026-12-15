@@ -51,7 +51,8 @@ function buildHead(html, route) {
 
   // Canonical must be in the served HTML: Google does not reliably honour a
   // canonical that is injected by JavaScript after load.
-  head = head.replace('</head>', `  <link rel="canonical" href="${canonical}" />\n  </head>`);
+  const robots = route.noindex ? '\n  <meta name="robots" content="noindex, follow" />' : '';
+  head = head.replace('</head>', `  <link rel="canonical" href="${canonical}" />${robots}\n  </head>`);
 
   return head;
 }

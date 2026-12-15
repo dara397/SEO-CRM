@@ -31,7 +31,9 @@ export const WhatIsSeoSection: React.FC<WhatIsSeoSectionProps> = ({
           </h1>
 
           <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
-            Discover how search engine optimization works, why organic rankings drive continuous business growth, and how <strong className="text-stone-900">PGBlueprint</strong> maximizes your Google search visibility.
+            SEO (search engine optimization) is how your business shows up when people search Google, Google Maps and AI tools
+            like ChatGPT for what you sell. Here is how it works, why it matters for a local business, and how{' '}
+            <strong className="text-stone-900">PGBlueprint</strong>, an SEO company based in Orange County, California, does it.
           </p>
         </div>
 
@@ -147,11 +149,11 @@ export const WhatIsSeoSection: React.FC<WhatIsSeoSectionProps> = ({
             </div>
             
             <h2 className="text-2xl sm:text-3xl font-black text-white">
-              Ready to dominate your industry's search engine rankings?
+              Ready to rank higher on Google and Google Maps?
             </h2>
 
             <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-2xl">
-              Our service packages provide transparent monthly pricing, a minimum 6-month commitment, one-time setup fee from $1,500, unlimited keyword research, and full technical audits.
+              Our service packages provide transparent monthly pricing, a minimum 6-month commitment, one-time setup fee from $1,000, daily site and ranking checks, and a website built to our 20-point launch standard.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-stone-300 pt-2">

@@ -34,7 +34,7 @@ const FAQS = [
   },
   {
     q: 'What does it cost to start?',
-    a: 'Packages are $997/month (Starter) and $1,497/month (Growth), with a one-time setup fee of $2,000 (Starter) or $1,500 (Growth) and a 6-month minimum. The audit itself is free and carries no obligation.',
+    a: 'Packages are $997/month (Starter) and $1,497/month (Growth), with a one-time setup fee of $1,000 (Starter) or $1,500 (Growth) and a 6-month minimum. The audit itself is free and carries no obligation.',
   },
   {
     q: 'Do you only work with local businesses?',
@@ -49,7 +49,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab, onOpenRe
     url: `${SITE_ORIGIN}/contact`,
     name: 'Contact PGBlueprint',
     description:
-      'Talk to PGBlueprint about SEO and lead generation. Call (949) 878-1316 or request a free search visibility audit.',
+      'Contact PGBlueprint, an SEO company and web designer based in Orange County, California. Call (949) 878-1316 or request a free SEO audit.',
     mainEntity: {
       '@type': 'ProfessionalService',
       name: BUSINESS.name,
@@ -100,20 +100,20 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab, onOpenRe
       {/* Hero — phone first */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-16 pb-10 text-center">
         <span className="inline-block text-[11px] font-black uppercase tracking-widest text-[#4f97c6] bg-[#e6f3fa] border border-[#cbe3f1] rounded-full px-4 py-1.5 mb-5">
-          Contact &mdash; {REGION}
+          Contact &middot; Based in Orange County, California
         </span>
         <h1 className="text-4xl sm:text-5xl font-black text-stone-900 leading-tight mb-5">
-          Talk to us about your search visibility
+          Contact an Orange County SEO consultant
         </h1>
         <p className="text-stone-600 text-lg leading-relaxed max-w-2xl mx-auto">
-          Free audit, no obligation, and a straight answer about whether we can help. Calling is
-          fastest &mdash; someone answers around the clock.
+          Free SEO audit, no obligation, and a straight answer about whether we can help with your
+          rankings or a new website. Calling is fastest: someone answers around the clock.
         </p>
 
         <div className="mt-8">
           <a
             href={BUSINESS.telephoneHref}
-            className="inline-flex items-center gap-3 bg-[#6aaed9] hover:bg-[#4f97c6] text-white font-black text-2xl sm:text-3xl px-8 py-5 rounded-2xl transition-colors shadow-sm"
+            className="cta-navy inline-flex items-center gap-3 font-black text-2xl sm:text-3xl px-8 py-5 rounded-2xl"
           >
             <Phone className="w-6 h-6 shrink-0" />
             {BUSINESS.telephoneDisplay}
@@ -123,8 +123,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab, onOpenRe
 
         <div className="mt-6">
           <button
+            type="button"
             onClick={() => onOpenReachOut('Contact Page Inquiry')}
-            className="inline-flex items-center gap-2 bg-stone-900 hover:bg-stone-700 text-white font-bold px-6 py-3 rounded-xl transition-colors"
+            className="cta-navy inline-flex items-center gap-2 font-bold px-6 py-3 rounded-xl"
           >
             <MessageSquare className="w-4 h-4" />
             Request a free audit
@@ -144,7 +145,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab, onOpenRe
                   <div className="text-[11px] font-black uppercase tracking-wider text-stone-500">Phone</div>
                   <a
                     href={BUSINESS.telephoneHref}
-                    className="text-lg font-black text-[#4f97c6] hover:underline"
+                    className="text-lg font-black text-[#0b1d3a] hover:underline"
                   >
                     {BUSINESS.telephoneDisplay}
                   </a>
@@ -157,6 +158,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab, onOpenRe
                   <div className="text-stone-700">
                     {BUSINESS.locality}, {BUSINESS.region} {BUSINESS.postalCode}
                   </div>
+                  <div className="text-stone-500 text-xs">Orange County, California</div>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -229,7 +231,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab, onOpenRe
           </p>
           <a
             href={BUSINESS.telephoneHref}
-            className="inline-flex items-center gap-3 bg-[#6aaed9] hover:bg-[#4f97c6] text-white font-black text-xl px-7 py-4 rounded-xl transition-colors"
+            className="cta-navy inline-flex items-center gap-3 font-black text-xl px-7 py-4 rounded-xl ring-1 ring-white/25"
           >
             <Phone className="w-5 h-5" />
             {BUSINESS.telephoneDisplay}

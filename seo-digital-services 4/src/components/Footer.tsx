@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenReachOut }) 
             </div>
 
             <p className="text-xs text-stone-400 leading-relaxed max-w-sm">
-              Delivering high-ranking organic search engine optimization campaigns. Compliant with Google's organic health requirements, Core Web Vitals, and mobile responsiveness. Minimum 6-month commitment.
+              PGBlueprint is an SEO company and web design studio based in Orange County, California. We build fast websites and run local SEO, Google Business Profile management and AI search visibility for small businesses across South and Central Orange County.
             </p>
 
             {/* NAP — name, phone, locality. Local ranking systems cross-check
@@ -48,29 +48,30 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenReachOut }) 
             <div className="pt-1 space-y-1.5">
               <a
                 href={BUSINESS.telephoneHref}
-                className="flex items-center gap-2 text-base font-black text-white hover:text-[#6aaed9] transition-colors"
+                className="cta-navy inline-flex items-center gap-2 text-base font-black px-4 py-2.5 rounded-xl ring-1 ring-white/20"
               >
-                <Phone className="w-4 h-4 text-[#6aaed9]" />
+                <Phone className="w-4 h-4" aria-hidden="true" />
                 {BUSINESS.telephoneDisplay}
               </a>
               <p className="text-xs text-stone-400">
                 {BUSINESS.locality}, {BUSINESS.region} {BUSINESS.postalCode} &middot; {BUSINESS.hours}
               </p>
+              <p className="text-xs text-stone-400">Based in Orange County, California</p>
             </div>
 
             <div className="pt-1 flex flex-wrap items-center gap-3 text-xs">
               <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                HTTPS Protocol
+                <ShieldCheck className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                Secure site (HTTPS)
               </span>
-              <span className="text-stone-600">•</span>
-              <span className="text-stone-300">Organic Health Compliant</span>
+              <span className="text-stone-600" aria-hidden="true">•</span>
+              <span className="text-stone-300">Pay by Zelle, Cash App or card</span>
             </div>
           </div>
 
           {/* Quick Navigation */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-wider text-[#b9dcf2]">Navigation</h4>
+            <h2 className="text-xs font-black uppercase tracking-wider text-[#b9dcf2]">Navigation</h2>
             <ul className="space-y-2 text-xs">
               <li>
                 <a
@@ -112,7 +113,15 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenReachOut }) 
                   {...navLinkProps('pricing')}
                   className="hover:text-white transition-colors"
                 >
-                  Monthly Service Packages
+                  SEO Pricing &amp; Packages
+                </a>
+              </li>
+              <li>
+                <a
+                  {...navLinkProps('faq')}
+                  className="hover:text-white transition-colors"
+                >
+                  FAQ
                 </a>
               </li>
               <li>
@@ -152,19 +161,27 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenReachOut }) 
 
           {/* Direct Contact Box */}
           <div className="md:col-span-4 space-y-3 bg-stone-900/80 p-5 rounded-2xl border border-stone-800">
-            <h4 className="text-xs font-black uppercase tracking-wider text-[#b9dcf2]">Direct Client Support</h4>
+            <h2 className="text-xs font-black uppercase tracking-wider text-[#b9dcf2]">Talk to us</h2>
             
             <p className="text-xs text-stone-400 leading-relaxed">
-              Have questions about our agency packages or need a custom strategy? Connect with an SEO strategist directly via our secure form.
+              Questions about SEO, a new website or our packages? Call any time, or send the form and we will get back to you.
             </p>
 
             <button
+              type="button"
               onClick={() => onOpenReachOut('Footer Direct Consultation')}
-              className="w-full mt-2 bg-[#6aaed9] hover:bg-[#4f97c6] text-white font-extrabold text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-2"
+              className="cta-navy w-full mt-2 font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 ring-1 ring-white/20"
             >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>Reach Out Form</span>
+              <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Reach Out</span>
             </button>
+            <a
+              href={BUSINESS.telephoneHref}
+              className="cta-navy w-full font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 ring-1 ring-white/20"
+            >
+              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Call {BUSINESS.telephoneDisplay}</span>
+            </a>
           </div>
 
         </div>
@@ -175,11 +192,9 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenReachOut }) 
             © {new Date().getFullYear()} PGBlueprint. All rights reserved.
           </div>
           <div className="flex items-center gap-4">
-            <span className="hover:text-stone-400 cursor-pointer">Privacy Policy</span>
-            <span>•</span>
-            <span className="hover:text-stone-400 cursor-pointer">Terms of Service</span>
-            <span>•</span>
-            <span className="hover:text-stone-400 cursor-pointer">Organic Standards</span>
+            <a {...navLinkProps('privacy')} className="hover:text-stone-300">Privacy Policy</a>
+            <span aria-hidden="true">•</span>
+            <a {...navLinkProps('terms')} className="hover:text-stone-300">Terms of Service</a>
           </div>
         </div>
 

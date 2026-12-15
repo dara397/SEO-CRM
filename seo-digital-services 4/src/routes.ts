@@ -18,6 +18,10 @@ export const TAB_PATHS: Record<ActiveTab, string> = {
   'link-building': '/link-building-services',
   'lead-generation': '/lead-generation-services',
   'contact': '/contact',
+  'faq': '/faq',
+  'privacy': '/privacy-policy',
+  'terms': '/terms',
+  'thank-you': '/thank-you',
 };
 
 export const PATH_TABS: Record<string, ActiveTab> = {
@@ -30,6 +34,10 @@ export const PATH_TABS: Record<string, ActiveTab> = {
   '/link-building-services': 'link-building',
   '/lead-generation-services': 'lead-generation',
   '/contact': 'contact',
+  '/faq': 'faq',
+  '/privacy-policy': 'privacy',
+  '/terms': 'terms',
+  '/thank-you': 'thank-you',
 };
 
 export const SITE_ORIGIN = 'https://www.pgblueprint.com';

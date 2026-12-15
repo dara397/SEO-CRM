@@ -3,7 +3,8 @@ import { Globe, MapPin, Cpu, Link, ShoppingCart, Sparkles, Search, TrendingUp, S
 import { SEO_SERVICES_LIST, TOP_VOLUME_KEYWORDS, DASHBOARD_METRICS_EXPLANATIONS } from '../data/seoServices';
 import { ActiveTab, SeoServiceItem, DashboardMetricHighlight } from '../types';
 import { navLinkProps } from '../navLink';
-import dashboardImg from '../assets/images/seo_analytics_dashboard_1785176774757.jpg';
+import { WebDesignSection } from './WebDesignSection';
+import dashboardImg from '../assets/images/seo_analytics_dashboard_1785176774757.webp';
 
 interface SeoServicesSectionProps {
   onGoToPackages: () => void;
@@ -50,15 +51,17 @@ export const SeoServicesSection: React.FC<SeoServicesSectionProps> = ({
         <div className="text-center max-w-4xl mx-auto space-y-4">
           <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#e6f3fa] text-[#3a6b87] border border-[#cbe3f1]">
             <Globe className="w-3.5 h-3.5 text-[#6aaed9]" />
-            SEO & LEAD GENERATION SERVICES
+            SEO &amp; WEB DESIGN SERVICES &middot; ORANGE COUNTY, CA
           </span>
 
           <h1 className="text-3xl sm:text-5xl font-black text-stone-900 tracking-tight leading-tight">
-            <span className="text-[#6aaed9]">SEO</span> & Lead Generation Services
+            <span className="text-[#4f97c6]">SEO Services</span> for Small Business in Orange County
           </h1>
 
           <p className="text-base sm:text-lg text-stone-600 leading-relaxed max-w-3xl mx-auto">
-            We rank your business on Google, then turn that traffic into leads. Pick a single service or let us manage the whole engine.
+            Local SEO, Google Business Profile optimization, website design and AI search visibility, run by an
+            SEO company based in Orange County, California. We rank your business on Google and Google Maps,
+            then turn that traffic into calls and leads.
           </p>
 
           {/* Volume-Weighted Keywords Banner Bar (Light Brown Bar Background) */}
@@ -103,10 +106,10 @@ export const SeoServicesSection: React.FC<SeoServicesSectionProps> = ({
 
             <button
               onClick={() => onOpenReachOut('Dashboard & Analytics Consultation')}
-              className="bg-[#6aaed9] hover:bg-[#4f97c6] text-white text-xs font-extrabold px-5 py-3 rounded-xl shadow-xs transition-all flex items-center gap-2 shrink-0"
+              className="cta-navy text-xs font-extrabold px-5 py-3 rounded-xl flex items-center gap-2 shrink-0"
             >
               <MessageSquare className="w-4 h-4" />
-              <span>Get Dashboard Consultation</span>
+              <span>Get a Free SEO Audit</span>
             </button>
           </div>
 
@@ -114,7 +117,11 @@ export const SeoServicesSection: React.FC<SeoServicesSectionProps> = ({
           <div className="relative rounded-2xl overflow-hidden border border-[#dceaf3] shadow-lg group bg-stone-900">
             <img
               src={dashboardImg}
-              alt="The PGBlueprint client reporting dashboard interface, shown with sample data"
+              width={1200}
+              height={669}
+              loading="lazy"
+              decoding="async"
+              alt="PGBlueprint SEO reporting dashboard showing rankings, calls and traffic, with sample data"
               className="w-full h-auto object-cover max-h-[480px] opacity-95 group-hover:opacity-100 transition-opacity"
               referrerPolicy="no-referrer"
             />
@@ -218,16 +225,18 @@ export const SeoServicesSection: React.FC<SeoServicesSectionProps> = ({
 
         </div>
 
+        <WebDesignSection onOpenReachOut={onOpenReachOut} />
+
         {/* SEO Services Grid with Category Filter Bar */}
         <div className="space-y-8">
           
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
-                Core SEO Service Offerings & Deliverables
+                Our SEO Services &amp; What Each One Includes
               </h2>
               <p className="text-xs sm:text-sm text-stone-600">
-                Choose a specialized service module or opt for our complete managed campaign package.
+                Pick one service or let us run the whole thing: local SEO, technical SEO, link building, content and lead tracking.
               </p>
             </div>
 
@@ -342,7 +351,7 @@ export const SeoServicesSection: React.FC<SeoServicesSectionProps> = ({
                   )}
                   <button
                     onClick={() => onOpenReachOut(`Inquiry for ${service.title}`)}
-                    className="w-full bg-[#6aaed9] hover:bg-[#4f97c6] text-white font-extrabold text-xs py-3 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2"
+                    className="cta-navy w-full font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Reach Out About {service.title}</span>
@@ -359,20 +368,20 @@ export const SeoServicesSection: React.FC<SeoServicesSectionProps> = ({
         <div className="bg-[#1b2730] text-white rounded-3xl p-8 sm:p-12 shadow-xl flex flex-col lg:flex-row justify-between items-center gap-8">
           <div className="space-y-3 max-w-2xl text-center lg:text-left">
             <span className="text-[#b9dcf2] font-bold text-xs uppercase tracking-widest bg-[#9ccbe8]/10 px-3 py-1 rounded-md border border-[#9ccbe8]/20">
-              CUSTOM ENTERPRISE & SMB ROADMAPS
+              FREE SEO AUDIT
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-white">
-              Need a tailored SEO service package for your specific domain?
+              Want a free SEO audit for your business?
             </h2>
             <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-              Our organic search specialists conduct a complimentary website audit and present a 6-month compounding rank strategy tailored to your exact industry.
+              We check your website, Google Business Profile and Google Maps rankings against your top local competitors, then show you what we would fix first. No cost, no obligation.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <button
               onClick={() => onOpenReachOut('Custom Services Consultation')}
-              className="bg-[#6aaed9] hover:bg-[#4f97c6] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+              className="cta-navy font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Reach Out for Free Audit</span>

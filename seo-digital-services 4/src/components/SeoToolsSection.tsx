@@ -45,11 +45,11 @@ export const SeoToolsSection: React.FC<SeoToolsSectionProps> = ({
           </span>
 
           <h1 className="text-3xl sm:text-5xl font-black text-stone-900 tracking-tight">
-            SEO Tools, Strategies & Best Practices
+            SEO Tools &amp; Tips for Small Business
           </h1>
 
           <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
-            Boost your Google ranking organic search visibility with our curated repository of <strong className="text-stone-900">SEO strategies</strong>, <strong className="text-stone-900">SEO tips</strong>, and diagnostic <strong className="text-stone-900">SEO tools</strong>.
+            Free <strong className="text-stone-900">SEO tools</strong> and practical <strong className="text-stone-900">SEO tips</strong> to help a small business rank higher on Google and Google Maps, from the team that runs local SEO across Orange County.
           </p>
         </div>
 
@@ -104,7 +104,7 @@ export const SeoToolsSection: React.FC<SeoToolsSectionProps> = ({
                 <div className="pt-2">
                   <button
                     onClick={() => onOpenReachOut(`Question about ${tip.title}`)}
-                    className="text-xs font-extrabold text-[#6aaed9] hover:underline flex items-center gap-1"
+                    className="text-xs font-extrabold text-[#0b1d3a] hover:underline flex items-center gap-1"
                   >
                     <span>Need help applying this? Reach out</span>
                     <ArrowRight className="w-3.5 h-3.5" />
