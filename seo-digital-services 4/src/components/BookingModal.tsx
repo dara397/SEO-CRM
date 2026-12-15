@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, Send, ShieldCheck, Sparkles, Loader2, AlertCircle } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { ContactInquiry } from '../types';
+import { BrandMark } from './BrandMark';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -133,9 +134,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         {/* Top Header */}
         <div className="bg-[#1b2730] text-white p-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#6aaed9] text-white flex items-center justify-center font-black text-base shadow-sm" aria-hidden="true">
-              P
-            </div>
+            <BrandMark className="w-10 h-10 shrink-0 rounded-xl shadow-sm" />
             <div>
               <h2 id="reach-out-title" className="text-lg font-black tracking-tight">Reach Out to PGBlueprint</h2>
               <p className="text-xs text-stone-300">Free SEO audit &amp; quote &middot; Orange County, CA</p>

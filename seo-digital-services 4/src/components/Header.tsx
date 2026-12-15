@@ -3,6 +3,7 @@ import { Phone, MessageSquare, Menu, X } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { ActiveTab } from '../types';
 import { navLinkProps } from '../navLink';
+import { BrandMark } from './BrandMark';
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -100,9 +101,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenR
           <div className="flex items-center justify-between gap-3 h-[72px] lg:h-20">
             {/* Logo */}
             <a {...home} className="flex items-center gap-3 text-left shrink-0 group" aria-label="PGBlueprint home">
-              <div className="w-10 h-10 rounded-xl bg-[#6aaed9] text-white flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:bg-[#4f97c6] transition-colors">
-                P
-              </div>
+              <BrandMark className="w-11 h-11 shrink-0 rounded-xl shadow-sm group-hover:shadow-md transition-shadow" />
               <div>
                 <span className="text-xl font-black text-stone-900 tracking-tight block leading-none">PGBlueprint</span>
                 <span className="text-[10px] sm:text-[11px] font-bold text-[#4f97c6] tracking-widest uppercase block mt-1">

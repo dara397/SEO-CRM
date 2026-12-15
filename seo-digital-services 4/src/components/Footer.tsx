@@ -4,6 +4,7 @@ import { ActiveTab } from '../types';
 import { TAB_PATHS, cityTab } from '../routes';
 import { CITY_LIST } from '../data/cities';
 import { BUSINESS } from '../data/business';
+import { BrandMark } from './BrandMark';
 
 interface FooterProps {
   setActiveTab: (tab: ActiveTab) => void;
@@ -31,9 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenReachOut }) 
           {/* Brand Info */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#6aaed9] text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
-                P
-              </div>
+              <BrandMark className="w-11 h-11 shrink-0 rounded-xl ring-1 ring-[#6aaed9]/40" />
               <span className="text-xl font-black text-white tracking-tight">
                 PGBlueprint
               </span>
