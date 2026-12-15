@@ -4,6 +4,7 @@ import { ActiveTab } from '../types';
 import { navLinkProps } from '../navLink';
 import { SERVICE_AREAS } from '../data/business';
 import { WebDesignSection } from './WebDesignSection';
+import { HomeVideo } from './HomeVideo';
 
 interface HomeSectionsProps {
   setActiveTab: (tab: ActiveTab) => void;
@@ -44,6 +45,8 @@ const SERVICES: { icon: typeof Search; title: string; body: string; tab: ActiveT
 /** Home page sections below the hero. */
 export const HomeSections: React.FC<HomeSectionsProps> = ({ setActiveTab, onOpenReachOut }) => (
   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+    <HomeVideo />
+
     <section aria-labelledby="home-services-heading" className="space-y-6">
       <div className="max-w-3xl">
         <h2 id="home-services-heading" className="text-2xl sm:text-3xl font-black text-stone-900">
