@@ -31,10 +31,15 @@
 }
 
 /* ---------- Glass bubble navigation ---------- */
-.glass-nav {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+/* In @layer components so Tailwind's `hidden lg:flex` on the element can
+   switch it off on phones. Unlayered CSS beats every Tailwind v4 utility, which
+   is what made the desktop pills show (and the page scroll sideways) on phones. */
+@layer components {
+  .glass-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
 }
 .glass-pill {
   position: relative;
@@ -90,17 +95,20 @@
 }
 
 /* ---------- Phone menu (three-line button + side panel) ---------- */
-.burger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  color: #0b1d3a;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(230, 243, 250, 0.6));
-  border: 1px solid rgba(203, 227, 241, 0.9);
-  box-shadow: 0 4px 14px -6px rgba(31, 69, 97, 0.3);
+/* Layered for the same reason: lets `lg:hidden` hide the menu button on desktop. */
+@layer components {
+  .burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    color: #0b1d3a;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(230, 243, 250, 0.6));
+    border: 1px solid rgba(203, 227, 241, 0.9);
+    box-shadow: 0 4px 14px -6px rgba(31, 69, 97, 0.3);
+  }
 }
 .drawer-backdrop {
   position: fixed;
